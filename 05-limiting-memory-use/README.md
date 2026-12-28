@@ -18,6 +18,14 @@ engines do for each sort or hash join (PostgreSQL's `work_mem`).
 
 The limit covers only memory allocated through the context.  Code that calls
 `malloc` or `new` directly bypasses it, so this is not process isolation.
+With a limit, prefer `SimpleMemContext` unless you need the cache: the segments
+that a `CachedMemContext` keeps in its cache do not count toward the limit.
+
+A buffer that must be copied to grow needs the old and the new memory at the
+same time, so if it grows in small steps, it reaches about half of the limit.
+On Linux, large memory can usually grow without a copy, up to almost the whole
+limit.  Example 04 shows the difference: the runaway script stops at 1020 KB of
+its 1 MB on Linux, and at 512 KB on Windows.
 
 Examples
 --------

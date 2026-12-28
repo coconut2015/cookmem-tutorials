@@ -14,7 +14,8 @@
  * limitations under the License.
  */
 // Padding after each allocation catches a write past its end when the
-// allocation is freed.  The exception says what was found and where.
+// allocation is freed or resized.  The exception says what was found and
+// where.
 #include <cstring>
 #include <iostream>
 

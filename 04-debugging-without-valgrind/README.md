@@ -12,7 +12,7 @@ problem needs to be reproduced.
 
 CookMem complements Valgrind and AddressSanitizer; it does not replace them.
 It does not see reads, so it cannot catch out-of-bounds reads or use after
-free, and it checks padding only when memory is freed.
+free, and it checks padding only when memory is freed or resized.
 
 Padding costs time: in a program that does nothing but allocate and free,
 8 bytes of padding made each allocation and free 38 to 50 percent slower,
